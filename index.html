@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Love ❤️</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+        }
+        .gif_container img {
+            width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .text_container {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-style: italic;
+            min-height: 100px;
+        }
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 14px;
+            color: #ad1457;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body onclick="nextStep()">
+
+    <div class="container">
+        <div class="gif_container">
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5bmR6OXA0Z3RxeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/MDJ9Ibh3vUzqaURVf3/giphy.gif">
+        </div>
+        <div class="text_container" id="text">
+            "Hey, listen... I have something very special to tell you. Click anywhere to read."
+        </div>
+    </div>
+
+    <div class="hint">Click anywhere to continue...</div>
+
+    <script>
+        let step = 0;
+        const textElement = document.getElementById('text');
+        const gifElement = document.getElementById('mainGif');
+
+        const content = [
+            {
+                text: "Tum janti ho? Jab se tum meri life mein aayi ho, sab kuch badal gaya hai...",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZ6OXh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/K6M59UGrN2m6k/giphy.gif"
+            },
+            {
+                text: "Tumhari ek smile mera poora din bana deti hai. Har baat, har pal sirf tumhare baare mein hota hai.",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHh6Z3RyejR4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/c76IJLufpNUMo/giphy.gif"
+            },
+            {
+                text: "Main tumse wada karta hoon, chahe kuch bhi ho jaye, main hamesha tumhare saath hoon.",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5bmR6OXA0Z3RxeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/l4pTdcifP3X2GpwZi/giphy.gif"
+            },
+            {
+                text: "You are not just my love, you are my everything. Meray pass alfaz nahi hain batane ke liye...",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMW56OXh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/26hpKMTn5UMdKAnS0/giphy.gif"
+            },
+            {
+                text: "Bas itna jaan lo... main tumse bohot zyada pyaar karta hoon. ❤️",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHh6Z3RyejR4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/v8SuonpWf7uU0/giphy.gif"
+            }
+        ];
+
+        function nextStep() {
+            if (step < content.length) {
+                textElement.style.opacity = 0;
+                setTimeout(() => {
+                    textElement.innerHTML = content[step].text;
+                    gifElement.src = content[step].gif;
+                    textElement.style.opacity = 1;
+                    step++;
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>
